@@ -50,4 +50,4 @@ def search_catalog(query: str) -> list[dict[str, str | int]]:
 
 
 if __name__ == "__main__":
-    mcp.run()
+    mcp.run(show_banner=False)

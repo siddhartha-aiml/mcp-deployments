@@ -2,7 +2,10 @@
   "mcpServers": {
     "sample": {
       "command": "python",
-      "args": ["./examples/sample_mcp_server.py"]
+      "args": ["./examples/sample_mcp_server.py"],
+      "env": {
+        "FASTMCP_SHOW_SERVER_BANNER": "false"
+      }
     }
   }
 }
