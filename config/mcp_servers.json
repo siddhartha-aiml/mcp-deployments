@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "sample": {
+      "url": "http://sample-mcp-server:8000/mcp"
+    }
+  }
+}
