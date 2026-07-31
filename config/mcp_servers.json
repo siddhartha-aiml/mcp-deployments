@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "sample": {
+      "command": "python",
+      "args": ["/app/examples/sample_mcp_server.py"]
+    }
+  }
+}
