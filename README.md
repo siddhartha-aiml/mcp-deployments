@@ -86,8 +86,11 @@ Services:
 
 | Service | URL | Description |
 |---------|-----|-------------|
+| `mcp-frontend` | http://localhost:3000 | Chat UI (Node.js) |
 | `mcp-agent` | http://localhost:8080 | Agent HTTP API |
 | `sample-mcp-server` | http://localhost:8000/mcp | Demo MCP server |
+
+Open the UI at [http://localhost:3000](http://localhost:3000).
 
 Health check:
 
@@ -123,7 +126,14 @@ python mcp_servers/sample_server.py
 # Terminal 2: agent API
 export MCP_SERVERS_CONFIG_PATH=./config/mcp_servers.local.json
 mcp-agent serve
+
+# Terminal 3: Node.js frontend
+cd frontend
+npm install
+AGENT_API_URL=http://localhost:8080 npm start
 ```
+
+Then open [http://localhost:3000](http://localhost:3000). The UI proxies `/api` to the agent.
 
 Single-turn CLI:
 
@@ -180,6 +190,20 @@ Response:
 }
 ```
 
+## Frontend
+
+The Node.js UI lives in `frontend/`:
+
+- Express serves the chat page on port `3000`
+- `/api/*` is proxied to the agent (`AGENT_API_URL`, default `http://localhost:8080`)
+- Shows agent health, discovered MCP tools, chat history, and tool-call traces
+
+```bash
+cd frontend
+npm install
+AGENT_API_URL=http://localhost:8080 npm start
+```
+
 ## Project layout
 
 ```
@@ -187,6 +211,11 @@ Response:
 ├── config/
 │   ├── mcp_servers.json          # Docker MCP config
 │   └── mcp_servers.local.json    # Local dev MCP config
+├── frontend/
+│   ├── public/                   # Chat UI (HTML/CSS/JS)
+│   ├── server.js                 # Express + API proxy
+│   ├── package.json
+│   └── Dockerfile
 ├── mcp_servers/
 │   └── sample_server.py          # Example FastMCP server
 ├── src/mcp_agent/

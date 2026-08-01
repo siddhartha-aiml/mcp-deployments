@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MCP Agent</title>
+    <meta
+      name="description"
+      content="Chat with an LLM agent that discovers and calls MCP tools on demand."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true"></div>
+
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand-block">
+          <p class="brand">MCP Agent</p>
+          <p class="brand-tag">Tools on demand · GPT powered</p>
+        </div>
+
+        <div class="status-cluster" aria-live="polite">
+          <div class="status-pill" id="healthStatus" data-state="loading">
+            <span class="status-dot"></span>
+            <span id="healthLabel">Connecting…</span>
+          </div>
+          <button type="button" class="ghost-btn" id="refreshToolsBtn" title="Refresh tools">
+            Refresh
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="rail" aria-label="Available MCP tools">
+          <div class="rail-head">
+            <h2>Tools</h2>
+            <p id="toolCount">Discovering…</p>
+          </div>
+          <ul class="tool-list" id="toolList"></ul>
+          <p class="rail-note">
+            The model inspects these MCP tools and calls them when your question needs live data.
+          </p>
+        </aside>
+
+        <section class="chat-panel" aria-label="Conversation">
+          <div class="chat-scroll" id="chatScroll">
+            <div class="welcome" id="welcome">
+              <h1>Ask the agent anything.</h1>
+              <p>
+                It will reach into connected MCP servers when a tool can answer better than guesswork.
+              </p>
+              <div class="suggestions" id="suggestions">
+                <button type="button" data-prompt="What is the current UTC time?">
+                  Current UTC time
+                </button>
+                <button type="button" data-prompt="Check status of the api service">
+                  API service status
+                </button>
+                <button type="button" data-prompt="Echo back: hello from the MCP Agent UI">
+                  Echo a message
+                </button>
+              </div>
+            </div>
+            <div class="messages" id="messages" hidden></div>
+          </div>
+
+          <form class="composer" id="chatForm">
+            <label class="sr-only" for="messageInput">Message</label>
+            <textarea
+              id="messageInput"
+              name="message"
+              rows="1"
+              placeholder="Ask about time, service status, or anything the tools can fetch…"
+              autocomplete="off"
+              required
+            ></textarea>
+            <button type="submit" id="sendBtn" aria-label="Send message">
+              <span>Send</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M5 12h12m0 0-5-5m5 5-5 5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
