@@ -1,0 +1,39 @@
+services:
+  sample-mcp-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["python", "mcp_servers/sample_server.py"]
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/mcp"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
+
+  mcp-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    environment:
+      MCP_SERVERS_CONFIG_PATH: /app/config/mcp_servers.json
+      AGENT_HOST: 0.0.0.0
+      AGENT_PORT: 8080
+      OPENAI_MODEL: gpt-5-mini
+    ports:
+      - "8080:8080"
+    depends_on:
+      sample-mcp-server:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 25s
+    restart: unless-stopped
